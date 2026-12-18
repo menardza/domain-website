@@ -1,10 +1,38 @@
-{"_note":"SAMPLE DATA. Replace the entries below with your own trips. status: home | visited | want. lon/lat are decimal degrees.",
- "sample":true,
+{"_note":"status: home | visited | want. lon/lat are decimal degrees. Add a date (YYYY-MM) and note to any place.",
+ "sample":false,
  "places":[
   {"name":"Detroit, Michigan","country":"United States","lat":42.33,"lon":-83.05,"status":"home","date":"","note":"Home base."},
-  {"name":"Sample: Lisbon","country":"Portugal","lat":38.72,"lon":-9.14,"status":"visited","date":"2025-06","note":"Sample pin. Replace with a real trip and a note about it."},
-  {"name":"Sample: Kyoto","country":"Japan","lat":35.01,"lon":135.77,"status":"visited","date":"2024-04","note":"Sample pin. Add the date, a favorite memory, maybe a photo path."},
-  {"name":"Sample: Banff","country":"Canada","lat":51.18,"lon":-115.57,"status":"visited","date":"2023-09","note":"Sample pin."},
-  {"name":"Sample: Reykjavik","country":"Iceland","lat":64.15,"lon":-21.94,"status":"want","date":"","note":"On the list."},
-  {"name":"Sample: Queenstown","country":"New Zealand","lat":-45.03,"lon":168.66,"status":"want","date":"","note":"On the list."}
+
+  {"name":"North Cascades National Park","country":"United States","lat":48.77,"lon":-121.30,"status":"visited","date":"","note":""},
+  {"name":"Mount Rainier National Park","country":"United States","lat":46.85,"lon":-121.76,"status":"visited","date":"","note":""},
+  {"name":"Seattle, Washington","country":"United States","lat":47.61,"lon":-122.33,"status":"visited","date":"","note":""},
+
+  {"name":"Lake Tahoe","country":"United States","lat":39.10,"lon":-120.03,"status":"visited","date":"","note":""},
+  {"name":"Redwoods, California","country":"United States","lat":40.02,"lon":-123.72,"status":"visited","date":"","note":"The drive-through redwood."},
+  {"name":"Yosemite National Park","country":"United States","lat":37.87,"lon":-119.54,"status":"visited","date":"","note":""},
+  {"name":"San Francisco Bay Area","country":"United States","lat":37.80,"lon":-122.38,"status":"visited","date":"","note":"Bay Bridge."},
+  {"name":"Grand Canyon National Park","country":"United States","lat":36.11,"lon":-112.11,"status":"visited","date":"","note":""},
+  {"name":"Arizona","country":"United States","lat":34.05,"lon":-111.09,"status":"visited","date":"","note":""},
+  {"name":"Colorado","country":"United States","lat":39.55,"lon":-105.78,"status":"visited","date":"","note":""},
+  {"name":"Hawaii","country":"United States","lat":21.31,"lon":-157.86,"status":"visited","date":"","note":""},
+  {"name":"Kalalau Trail, Kauai","country":"United States","lat":22.17,"lon":-159.64,"status":"visited","date":"","note":"Na Pali Coast."},
+
+  {"name":"Chicago, Illinois","country":"United States","lat":41.88,"lon":-87.63,"status":"visited","date":"","note":""},
+  {"name":"Pictured Rocks National Lakeshore","country":"United States","lat":46.56,"lon":-86.31,"status":"visited","date":"","note":""},
+  {"name":"Isle Royale National Park","country":"United States","lat":48.00,"lon":-88.84,"status":"visited","date":"","note":""},
+  {"name":"Indianapolis, Indiana","country":"United States","lat":39.77,"lon":-86.16,"status":"visited","date":"","note":""},
+
+  {"name":"New York","country":"United States","lat":40.71,"lon":-74.01,"status":"visited","date":"","note":""},
+  {"name":"Maine","country":"United States","lat":43.62,"lon":-70.21,"status":"visited","date":"","note":"Lighthouse country."},
+  {"name":"Miami Beach, Florida","country":"United States","lat":25.79,"lon":-80.13,"status":"visited","date":"","note":""},
+
+  {"name":"Niagara Falls","country":"Canada","lat":43.08,"lon":-79.07,"status":"visited","date":"","note":""},
+  {"name":"Toronto","country":"Canada","lat":43.65,"lon":-79.38,"status":"visited","date":"","note":""},
+  {"name":"Vancouver","country":"Canada","lat":49.28,"lon":-123.12,"status":"visited","date":"","note":""},
+  {"name":"Banff (Sunshine Village)","country":"Canada","lat":51.08,"lon":-115.77,"status":"visited","date":"","note":""},
+
+  {"name":"Iceland","country":"Iceland","lat":64.15,"lon":-21.94,"status":"visited","date":"","note":""},
+  {"name":"Milford Sound","country":"New Zealand","lat":-44.67,"lon":167.93,"status":"visited","date":"","note":""},
+  {"name":"Hobbiton","country":"New Zealand","lat":-37.72,"lon":175.68,"status":"visited","date":"","note":""},
+  {"name":"Merida","country":"Mexico","lat":20.97,"lon":-89.62,"status":"visited","date":"","note":""}
  ]}
