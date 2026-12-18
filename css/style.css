@@ -46,6 +46,9 @@ h1 em{font-style:normal;color:var(--accent)}
   background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(77,240,180,.04) 12px 13px)}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(8,11,13,.75));pointer-events:none}
 .frame .cap{position:absolute;left:14px;bottom:12px;z-index:2;font:11px var(--mono);color:var(--dim)}
+.frame.has{aspect-ratio:auto}
+.frame.has img{position:static;display:block;width:100%;height:auto;max-height:82vh;object-fit:cover;object-position:center top}
+.frame.has .ph{display:none}
 .frame i{position:absolute;width:14px;height:14px;border:2px solid var(--accent);z-index:3}
 .frame i:nth-of-type(1){top:8px;left:8px;border-right:0;border-bottom:0}
 .frame i:nth-of-type(2){top:8px;right:8px;border-left:0;border-bottom:0}

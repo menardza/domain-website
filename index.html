@@ -21,7 +21,7 @@
     </div>
     <div class="frame"><i></i><i></i><i></i><i></i>
       <div class="ph">drop your photo at<br>assets/us.jpg</div>
-      <img src="assets/us.jpg" alt="Zach and his wife" onerror="this.remove()">
+      <img src="assets/us.jpg" alt="Zach and his wife" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
       <span class="cap">// us</span>
     </div>
   </div>
