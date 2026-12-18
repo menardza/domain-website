@@ -1,30 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello World</title>
-<style>
-  body{
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image: url('https://raw.githubusercontent.com/menardza/domain-website/main/images/background.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #e7e9ea;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-  h1{
-    font-size: 2rem;
-    font-weight: 600;
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zach | builds, travels, notes</title>
+<meta name="claude:search" content="Dark, engineer-style personal website with a hero photo, a live status strip, featured maker projects (FPV drone, smart home, 3D printing, electronics), an interactive travel map and a build log. Looks like a terminal-inspired developer portfolio on a dark grid background with green accents.">
+<meta name="description" content="Projects I build and places we go.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <h1>I LOVE YOU, NATALIE! ❤️</h1>
+<body data-page="home">
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Hardware · Software · Wandering</div>
+      <h1>I build things, <em>fix things</em>, and go places.</h1>
+      <p class="lede">Smart-home tinkering, 3D printing, drones and firmware, plus a map of everywhere my wife and I have been. This is the workshop notebook.</p>
+      <div class="btns"><a class="btn pri" href="projects.html">See projects</a><a class="btn" href="travel.html">Open travel map</a><a class="btn" href="log.html">Read the log</a></div>
+    </div>
+    <div class="frame"><i></i><i></i><i></i><i></i>
+      <div class="ph">drop your photo at<br>assets/us.jpg</div>
+      <img src="assets/us.jpg" alt="Zach and his wife" onerror="this.remove()">
+      <span class="cap">// us</span>
+    </div>
+  </div>
+  <div class="strip" id="now"></div>
+
+  <section class="blk">
+    <div class="sh"><h2>In the workshop</h2><a href="projects.html">all projects &rarr;</a></div>
+    <div class="grid" id="featured"></div>
+  </section>
+
+  <section class="blk">
+    <div class="sh"><h2>On the map</h2><a href="travel.html">open map &rarr;</a></div>
+    <p style="color:var(--dim);max-width:62ch;margin:0">Every trip we take gets a pin, a date and a note. There's also a list of places we haven't been yet.</p>
+  </section>
+</main>
+<script src="js/main.js"></script>
 </body>
 </html>

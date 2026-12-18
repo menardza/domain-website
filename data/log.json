@@ -1,0 +1,4 @@
+[
+ {"date":"2026-12-16","title":"New site, who dis","body":["This site used to be one photo. Now it's a place for the things I build, the places we go, and short notes on how it all went.","Each project gets a card on the projects page. Trips live on the travel map. Posts like this one live here in the build log."]},
+ {"date":"2026-12-16","title":"How this site is built","body":["Plain HTML, CSS and a little JavaScript. No framework, no build step, so it deploys straight from GitHub to Cloudflare Pages.","All the content lives in small JSON files in <code>data/</code>: projects, trips, posts and the status strip. To add a trip or project, edit one file and push.","The map is drawn from a bundled outline of the world as SVG, so it has no tile server, no API key and no tracking."]}
+]

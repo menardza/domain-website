@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel | Zach</title>
+<meta name="description" content="Our travel map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="travel">
+<main class="wrap">
+  <div class="page-title"><div class="eyebrow">Travel</div><h1>Where we've been.</h1><p>Scroll to zoom, drag to pan, click a pin for the story.</p></div>
+  <div class="notice" id="sample" hidden>Sample pins only. Edit data/travel.json to add your real trips.</div>
+  <div class="stats" id="stats"></div>
+  <div class="mapbox">
+    <svg id="map" role="img" aria-label="World map with travel pins"></svg>
+    <div class="ctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" aria-label="Reset view" style="font-size:12px">&#8634;</button></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--warn)"></i>home</span><span><i style="background:var(--accent)"></i>visited</span><span><i style="background:var(--accent2)"></i>want to go</span></div>
+  <div class="detail" id="detail"><p>Pick a pin or a place below.</p></div>
+  <div class="list" id="list"></div>
+</main>
+<script src="js/main.js"></script>
+<script src="js/travel.js"></script>
+</body>
+</html>
