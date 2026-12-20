@@ -43,16 +43,24 @@ export function parseItems(xml) {
   }));
 }
 
+class GoodreadsError extends Error {}
+
 async function shelf(userId, name, maxPages) {
   const books = [];
   for (let page = 1; page <= maxPages; page++) {
     const url = `https://www.goodreads.com/review/list_rss/${userId}?shelf=${name}&page=${page}`;
     const r = await fetch(url, {
       headers: { 'user-agent': 'Mozilla/5.0 (compatible; personal-site-bookshelf/1.0)', accept: 'application/rss+xml, application/xml' },
-      cf: { cacheTtl: TTL, cacheEverything: true }
+      redirect: 'manual',
+      // Only cache good answers, so a blocked or private response isn't stuck for an hour.
+      cf: { cacheTtlByStatus: { '200-299': TTL, '300-599': 0 }, cacheEverything: true }
     });
-    if (!r.ok) throw new Error(`Goodreads answered ${r.status} for ${name}`);
-    const items = parseItems(await r.text());
+    const body = r.status >= 300 && r.status < 400 ? '' : await r.text();
+    if (!r.ok || !/<rss[\s>]/.test(body)) {
+      const why = r.status >= 300 && r.status < 400 ? `redirect to ${r.headers.get('location')}` : `${r.status} ${r.headers.get('content-type') || ''} ${body.slice(0, 120).replace(/\s+/g, ' ')}`;
+      throw new GoodreadsError(`${name}: ${why}`);
+    }
+    const items = parseItems(body);
     const fresh = items.filter(b => !books.some(x => x.id === b.id));
     books.push(...fresh);
     if (!fresh.length || items.length < 20) break;
@@ -80,6 +88,6 @@ export async function goodreads(request, env, ctx) {
     return res;
   } catch (e) {
     console.error(e);
-    return json({ error: 'goodreads-unavailable' }, 502);
+    return json({ error: 'goodreads-unavailable', detail: e instanceof GoodreadsError ? e.message : String(e) }, 502, { 'cache-control': 'no-store' });
   }
 }
