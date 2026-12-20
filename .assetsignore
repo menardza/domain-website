@@ -1,0 +1,6 @@
+# Repo files that shouldn't be served as part of the site
+.git/
+.assetsignore
+wrangler.jsonc
+README.md
+.gitignore
