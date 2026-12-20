@@ -10,6 +10,7 @@
   fetch('/api/goodreads').then(async r=>{
     const d=await r.json().catch(()=>({}));
     if(d.error==='not-configured')return notice('Goodreads isn\'t connected yet. Add her Goodreads user id to wrangler.jsonc.');
+    if(d.error==='goodreads-private')return notice('Goodreads isn\'t sharing her shelves. Her Goodreads profile needs to be public.');
     if(!r.ok)return notice('Goodreads didn\'t answer just now. Try again in a bit.'+(d.detail?' ('+d.detail+')':''));
     if(d.profile)$('gr-profile').href=d.profile;
     const {currently=[],read=[],want=[]}=d;

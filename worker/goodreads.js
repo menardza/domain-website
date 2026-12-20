@@ -56,7 +56,10 @@ async function shelf(userId, name, maxPages) {
       cf: { cacheTtlByStatus: { '200-299': TTL, '300-599': 0 }, cacheEverything: true }
     });
     // Goodreads answers 404 for an empty shelf or a page past the end.
-    if (r.status === 404) break;
+    if (r.status === 404) {
+      if (page === 1) books.notFound = true;
+      break;
+    }
     const body = r.status >= 300 && r.status < 400 ? '' : await r.text();
     if (!r.ok || !/<rss[\s>]/.test(body)) {
       const why = r.status >= 300 && r.status < 400 ? `redirect to ${r.headers.get('location')}` : `${r.status} ${r.headers.get('content-type') || ''} ${body.slice(0, 120).replace(/\s+/g, ' ')}`;
@@ -90,6 +93,9 @@ export async function goodreads(request, env, ctx) {
       errors.push(r.reason instanceof GoodreadsError ? r.reason.message : String(r.reason));
     }
   });
+  // Every shelf "not found" means Goodreads won't share them: the profile isn't public.
+  if (!errors.length && results.every(r => r.value && r.value.notFound))
+    return json({ error: 'goodreads-private', detail: 'Goodreads says her shelves are not found' }, 502, { 'cache-control': 'no-store' });
   if (errors.length === results.length)
     return json({ error: 'goodreads-unavailable', detail: errors.join('; ') }, 502, { 'cache-control': 'no-store' });
 
