@@ -1,6 +1,6 @@
 # domain-website
 
-Static site. No build step. Deploy with Cloudflare Pages (build command: none, output dir: /).
+Static site. No build step. Hosted on Cloudflare Workers as static assets (`wrangler.jsonc`); merging to `main` deploys. See `CLAUDE.md` for how content edits are made.
 
 - `assets/us.jpg`: your hero photo (shown on the home page)
 - `data/travel.json`: trips (status: home | visited | want), replace the sample pins
