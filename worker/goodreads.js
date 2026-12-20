@@ -55,6 +55,8 @@ async function shelf(userId, name, maxPages) {
       // Only cache good answers, so a blocked or private response isn't stuck for an hour.
       cf: { cacheTtlByStatus: { '200-299': TTL, '300-599': 0 }, cacheEverything: true }
     });
+    // Goodreads answers 404 for an empty shelf or a page past the end.
+    if (r.status === 404) break;
     const body = r.status >= 300 && r.status < 400 ? '' : await r.text();
     if (!r.ok || !/<rss[\s>]/.test(body)) {
       const why = r.status >= 300 && r.status < 400 ? `redirect to ${r.headers.get('location')}` : `${r.status} ${r.headers.get('content-type') || ''} ${body.slice(0, 120).replace(/\s+/g, ' ')}`;
@@ -77,17 +79,25 @@ export async function goodreads(request, env, ctx) {
   const hit = await cache.match(key);
   if (hit) return hit;
 
-  try {
-    const entries = await Promise.all(Object.entries(SHELVES).map(async ([k, name]) => [k, await shelf(userId, name, MAX_PAGES[k])]));
-    const data = Object.fromEntries(entries);
-    data.read.sort((a, b) => (b.readAt || b.addedAt || '').localeCompare(a.readAt || a.addedAt || ''));
-    data.profile = `https://www.goodreads.com/user/show/${userId}`;
-    data.updated = new Date().toISOString();
-    const res = json(data, 200, { 'cache-control': `public, max-age=${TTL}` });
-    ctx.waitUntil(cache.put(key, res.clone()));
-    return res;
-  } catch (e) {
-    console.error(e);
-    return json({ error: 'goodreads-unavailable', detail: e instanceof GoodreadsError ? e.message : String(e) }, 502, { 'cache-control': 'no-store' });
-  }
+  // Each shelf loads on its own, so one bad shelf doesn't hide the others.
+  const results = await Promise.allSettled(Object.entries(SHELVES).map(([k, name]) => shelf(userId, name, MAX_PAGES[k])));
+  const data = {}, errors = [];
+  Object.keys(SHELVES).forEach((k, i) => {
+    const r = results[i];
+    data[k] = r.status === 'fulfilled' ? r.value : [];
+    if (r.status === 'rejected') {
+      console.error(r.reason);
+      errors.push(r.reason instanceof GoodreadsError ? r.reason.message : String(r.reason));
+    }
+  });
+  if (errors.length === results.length)
+    return json({ error: 'goodreads-unavailable', detail: errors.join('; ') }, 502, { 'cache-control': 'no-store' });
+
+  data.read.sort((a, b) => (b.readAt || b.addedAt || '').localeCompare(a.readAt || a.addedAt || ''));
+  data.profile = `https://www.goodreads.com/user/show/${userId}`;
+  data.updated = new Date().toISOString();
+  if (errors.length) data.errors = errors;
+  const res = json(data, 200, { 'cache-control': `public, max-age=${errors.length ? 300 : TTL}` });
+  if (!errors.length) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
 }
