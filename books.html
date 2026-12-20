@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books | Natalie's shelf</title>
+<meta name="description" content="Our book club picks, the to-be-read pile, and a wheel for when we can't decide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="books">
+<main class="wrap">
+  <div class="page-title"><div class="eyebrow">Books</div><h1>Natalie's shelf.</h1><p>Book club picks, the to-be-read pile, and a wheel for when nobody can decide what's next.</p></div>
+  <div class="notice" id="bk-notice" hidden></div>
+
+  <section class="blk">
+    <div class="sh"><h2>Book club: now reading</h2><span class="mono" id="bk-meet"></span></div>
+    <div class="shelf" id="bk-current"></div>
+  </section>
+
+  <section class="blk">
+    <div class="sh"><h2>Spin for the next one</h2></div>
+    <div class="wheelbox">
+      <div class="wheel">
+        <canvas id="wheel" width="440" height="440" aria-hidden="true"></canvas>
+        <div class="pointer" aria-hidden="true"></div>
+      </div>
+      <div class="wheelside">
+        <p class="dim">Every book in the to-be-read pile gets a slice. Spin it and the wheel picks the next book club read.</p>
+        <button class="btn pri" id="spin" type="button">Spin the wheel</button>
+        <div class="winner" id="winner" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="sh"><h2>To be read</h2><span class="mono" id="bk-count"></span></div>
+    <div class="shelf" id="bk-tbr"></div>
+  </section>
+
+
+  <section class="blk">
+    <div class="sh"><h2>Finished</h2></div>
+    <div class="shelf" id="bk-read"></div>
+  </section>
+
+</main>
+<script src="js/main.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/books.js"></script>
+</body>
+</html>

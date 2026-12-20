@@ -1,0 +1,15 @@
+{
+  "current": [
+    {"title": "Sample: The Covenant of Water", "author": "Abraham Verghese", "isbn": "9780802162175", "meeting": "2027-01-17", "notes": "Placeholder pick. Ask Claude to swap in the real one."}
+  ],
+  "tbr": [
+    {"title": "Sample: Tomorrow, and Tomorrow, and Tomorrow", "author": "Gabrielle Zevin", "isbn": "9780593321201"},
+    {"title": "Sample: Lessons in Chemistry", "author": "Bonnie Garmus", "isbn": "9780385547345"},
+    {"title": "Sample: Demon Copperhead", "author": "Barbara Kingsolver", "isbn": "9780063251922"},
+    {"title": "Sample: Remarkably Bright Creatures", "author": "Shelby Van Pelt", "isbn": "9780063204157"},
+    {"title": "Sample: The Women", "author": "Kristin Hannah", "isbn": "9781250178633"}
+  ],
+  "read": [
+    {"title": "Sample: Project Hail Mary", "author": "Andy Weir", "isbn": "9780593135204", "finished": "2026-11", "rating": 5, "notes": "Placeholder."}
+  ]
+}

@@ -1,6 +1,6 @@
 (function(){
   const page=document.body.dataset.page||'';
-  const links=[['index.html','home','~/home'],['projects.html','projects','projects'],['travel.html','travel','travel'],['log.html','log','log']];
+  const links=[['index.html','home','~/home'],['projects.html','projects','projects'],['travel.html','travel','travel'],['log.html','log','log'],['books.html','books','books']];
   const nav=document.createElement('header');nav.className='nav';
   nav.innerHTML='<div class="wrap"><a class="brand" href="index.html" style="text-decoration:none">zach<b>@</b>home<span class="cur"></span></a><nav>'+
     links.map(l=>`<a href="${l[0]}"${l[1]===page?' class="on"':''}>${l[2]}</a>`).join('')+'</nav></div>';
