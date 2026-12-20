@@ -1,15 +1,202 @@
 {
   "current": [
-    {"title": "Sample: The Covenant of Water", "author": "Abraham Verghese", "isbn": "9780802162175", "meeting": "2027-01-17", "notes": "Placeholder pick. Ask Claude to swap in the real one."}
+    {
+      "title": "The Island of Sea Women",
+      "author": "Lisa See",
+      "meeting": "2026-12-22",
+      "month": "December 2026"
+    }
   ],
-  "tbr": [
-    {"title": "Sample: Tomorrow, and Tomorrow, and Tomorrow", "author": "Gabrielle Zevin", "isbn": "9780593321201"},
-    {"title": "Sample: Lessons in Chemistry", "author": "Bonnie Garmus", "isbn": "9780385547345"},
-    {"title": "Sample: Demon Copperhead", "author": "Barbara Kingsolver", "isbn": "9780063251922"},
-    {"title": "Sample: Remarkably Bright Creatures", "author": "Shelby Van Pelt", "isbn": "9780063204157"},
-    {"title": "Sample: The Women", "author": "Kristin Hannah", "isbn": "9781250178633"}
-  ],
+  "tbr": [],
   "read": [
-    {"title": "Sample: Project Hail Mary", "author": "Andy Weir", "isbn": "9780593135204", "finished": "2026-11", "rating": 5, "notes": "Placeholder."}
+    {
+      "title": "On the Road",
+      "author": "Jack Kerouac",
+      "finished": "November 2020"
+    },
+    {
+      "title": "Beneath a Scarlet Sky",
+      "author": "Mark Sullivan",
+      "finished": "December 2020"
+    },
+    {
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides",
+      "finished": "January 2021"
+    },
+    {
+      "title": "Me Talk Pretty One Day",
+      "author": "David Sedaris",
+      "finished": "February 2021"
+    },
+    {
+      "title": "The Midnight Library",
+      "author": "Matt Haig",
+      "finished": "March 2021"
+    },
+    {
+      "title": "Sharp Objects",
+      "author": "Gillian Flynn",
+      "finished": "April 2021"
+    },
+    {
+      "title": "Nine Perfect Strangers",
+      "author": "Liane Moriarty",
+      "finished": "May–June 2021"
+    },
+    {
+      "title": "Memoirs of a Geisha",
+      "author": "Arthur Golden"
+    },
+    {
+      "title": "Daisy Jones & the Six",
+      "author": "Taylor Jenkins Reid",
+      "finished": "October 2021"
+    },
+    {
+      "title": "Normal People",
+      "author": "Sally Rooney",
+      "finished": "November 2021"
+    },
+    {
+      "title": "The Seven Husbands of Evelyn Hugo",
+      "author": "Taylor Jenkins Reid",
+      "finished": "December 2021"
+    },
+    {
+      "title": "All the Light We Cannot See",
+      "author": "Anthony Doerr",
+      "finished": "February 2021"
+    },
+    {
+      "title": "If We Were Villains",
+      "author": "M. L. Rio",
+      "finished": "April 2022"
+    },
+    {
+      "title": "The Paris Apartment",
+      "author": "Lucy Foley",
+      "finished": "May 2022"
+    },
+    {
+      "title": "In Five Years",
+      "author": "Rebecca Serle",
+      "finished": "June 2022"
+    },
+    {
+      "title": "The Henna Artist",
+      "author": "Alka Joshi",
+      "finished": "July 2022"
+    },
+    {
+      "title": "Ugly Love",
+      "author": "Colleen Hoover",
+      "finished": "August 2022"
+    },
+    {
+      "title": "The Last Thing He Told Me",
+      "author": "Laura Dave",
+      "finished": "April 2023"
+    },
+    {
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "author": "Gabrielle Zevin",
+      "finished": "May 2023"
+    },
+    {
+      "title": "Something in the Water",
+      "author": "Catherine Steadman",
+      "finished": "June 2023"
+    },
+    {
+      "title": "A Man Called Ove",
+      "author": "Fredrik Backman",
+      "finished": "August 2023"
+    },
+    {
+      "title": "In a Dark, Dark Wood",
+      "author": "Ruth Ware"
+    },
+    {
+      "title": "The Heart's Invisible Furies",
+      "author": "John Boyne"
+    },
+    {
+      "title": "The Fury",
+      "author": "Alex Michaelides"
+    },
+    {
+      "title": "American Dirt",
+      "author": "Jeanine Cummins",
+      "finished": "August 2024"
+    },
+    {
+      "title": "The Paradise Problem",
+      "author": "Christina Lauren",
+      "finished": "February 2025"
+    },
+    {
+      "title": "Crying in H Mart",
+      "author": "Michelle Zauner",
+      "finished": "April 2025"
+    },
+    {
+      "title": "The Kind Worth Killing",
+      "author": "Peter Swanson"
+    },
+    {
+      "title": "Demon Copperhead",
+      "author": "Barbara Kingsolver"
+    },
+    {
+      "title": "Bunny",
+      "author": "Mona Awad",
+      "finished": "October 2025"
+    },
+    {
+      "title": "Beautiful Ugly",
+      "author": "Alice Feeney",
+      "finished": "December 2025"
+    },
+    {
+      "title": "First Lie Wins",
+      "author": "Ashley Elston",
+      "finished": "January 2026"
+    },
+    {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier",
+      "finished": "February 2026"
+    },
+    {
+      "title": "The Wedding People",
+      "author": "Alison Espach",
+      "finished": "March 2026"
+    },
+    {
+      "title": "Atmosphere",
+      "author": "Taylor Jenkins Reid",
+      "finished": "April 2026"
+    },
+    {
+      "title": "Open, Heaven",
+      "author": "Seán Hewitt",
+      "finished": "June 2026"
+    },
+    {
+      "title": "The Ghostwriter",
+      "author": "Julie Clark",
+      "finished": "August 2026"
+    },
+    {
+      "title": "An American Marriage",
+      "author": "Tayari Jones",
+      "finished": "October 2026"
+    },
+    {
+      "title": "In the Dream House",
+      "author": "Carmen Maria Machado",
+      "finished": "November 2026"
+    }
   ]
 }

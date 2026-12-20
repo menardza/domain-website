@@ -13,7 +13,9 @@
     $('bk-current').innerHTML=cur.length?cur.map(b=>book(b,b.meeting?`<div class="meet">meets ${esc(fmtDate(b.meeting))}</div>`:'')).join(''):empty('No pick yet. Spin the wheel.');
     $('bk-tbr').innerHTML=tbr.length?tbr.map(b=>book(b)).join(''):empty('The pile is empty.');
     $('bk-count').textContent=tbr.length?tbr.length+(tbr.length===1?' book':' books'):'';
-    $('bk-read').innerHTML=read.length?read.map(b=>book(b,`<div class="meet">${esc(fmtDate(b.finished))} ${stars(b.rating)}</div>`)).join(''):empty('Nothing finished yet.');
+    // Finished books: compact list, most recent first. `finished` is free text like "May 2023".
+    $('bk-read').innerHTML=read.length?read.slice().reverse().map(b=>`<li><span class="t">${esc(b.title)}</span><span class="a">${esc(b.author)}</span><span class="d">${esc(b.finished||'')}${stars(b.rating)}</span></li>`).join(''):empty('Nothing finished yet.');
+    $('bk-readcount').textContent=read.length?read.length+' read together':'';
 
     const wheel=new SpinWheel($('wheel'));
     wheel.set(tbr.map(b=>b.title));
