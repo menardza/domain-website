@@ -7,7 +7,58 @@
       "month": "December 2026"
     }
   ],
-  "tbr": [],
+  "tbr": [
+    {
+      "title": "The Secret History",
+      "author": "Donna Tartt",
+      "notes": "Suggested because you liked If We Were Villains."
+    },
+    {
+      "title": "The Guest List",
+      "author": "Lucy Foley",
+      "notes": "Suggested because you liked The Paris Apartment."
+    },
+    {
+      "title": "Malibu Rising",
+      "author": "Taylor Jenkins Reid",
+      "notes": "Suggested because you liked Daisy Jones & the Six."
+    },
+    {
+      "title": "Pachinko",
+      "author": "Min Jin Lee",
+      "notes": "Suggested because you liked The Island of Sea Women."
+    },
+    {
+      "title": "The Push",
+      "author": "Ashley Audrain",
+      "notes": "Suggested because you liked The Silent Patient."
+    },
+    {
+      "title": "Remarkably Bright Creatures",
+      "author": "Shelby Van Pelt",
+      "notes": "Suggested because you liked A Man Called Ove."
+    },
+    {
+      "title": "Yellowface",
+      "author": "R. F. Kuang",
+      "notes": "Suggested because you liked The Ghostwriter."
+    },
+    {
+      "title": "Funny Story",
+      "author": "Emily Henry",
+      "notes": "Suggested because you liked The Paradise Problem."
+    },
+    {
+      "title": "Lessons in Chemistry",
+      "author": "Bonnie Garmus",
+      "notes": "Suggested because you liked The Seven Husbands of Evelyn Hugo."
+    },
+    {
+      "title": "The Women",
+      "author": "Kristin Hannah",
+      "notes": "Suggested because you liked Beneath a Scarlet Sky."
+    }
+  ],
   "read": [
     {
       "title": "On the Road",
