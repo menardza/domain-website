@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "brown-butter-chocolate-chip-cookies",
+    "title": "Sample: Brown butter chocolate chip cookies",
+    "category": "Baking",
+    "blurb": "Placeholder recipe. Crisp edges, chewy middle, flaky salt on top.",
+    "serves": "24 cookies",
+    "prep": "20 min + 1 hr chill",
+    "cook": "11 min",
+    "tags": ["cookies", "make-ahead"],
+    "ingredients": [
+      {"items": ["1 cup (226 g) unsalted butter", "1 cup (200 g) brown sugar", "1/2 cup (100 g) granulated sugar", "2 eggs, room temperature", "2 tsp vanilla", "2 1/4 cups (280 g) flour", "1 tsp baking soda", "1 tsp salt", "10 oz chopped dark chocolate", "Flaky salt"]}
+    ],
+    "steps": [
+      "Brown the butter in a light pan until it smells nutty and the solids are deep golden. Pour into a bowl and cool 15 minutes.",
+      "Whisk in both sugars, then the eggs and vanilla until glossy.",
+      "Fold in flour, baking soda and salt, then the chocolate. Chill the dough at least an hour.",
+      "Scoop 2 tbsp balls onto a lined sheet and bake at 350°F for 10 to 12 minutes, until the edges are set. Sprinkle with flaky salt."
+    ],
+    "notes": "Dough keeps three days in the fridge."
+  },
+  {
+    "slug": "sheet-pan-lemon-chicken",
+    "title": "Sample: Sheet-pan lemon chicken and potatoes",
+    "category": "Dinner",
+    "blurb": "Placeholder recipe. One pan, weeknight easy.",
+    "serves": "4",
+    "prep": "15 min",
+    "cook": "40 min",
+    "tags": ["weeknight", "one-pan"],
+    "ingredients": [
+      {"items": ["2 lb bone-in chicken thighs", "1 1/2 lb baby potatoes, halved", "1 lemon, sliced, plus juice of 1 more", "4 cloves garlic, smashed", "2 tbsp olive oil", "1 tsp dried oregano", "Salt and pepper", "Parsley, to finish"]}
+    ],
+    "steps": [
+      "Heat the oven to 425°F.",
+      "Toss potatoes, lemon slices and garlic with half the oil, salt and pepper on a sheet pan.",
+      "Rub chicken with the rest of the oil, oregano, salt and pepper. Nestle it skin-side up on the potatoes.",
+      "Roast 35 to 40 minutes, until the skin is crisp and the chicken reaches 175°F. Squeeze over the lemon juice and scatter parsley."
+    ]
+  },
+  {
+    "slug": "overnight-oats",
+    "title": "Sample: Cinnamon apple overnight oats",
+    "category": "Breakfast",
+    "blurb": "Placeholder recipe. Five minutes the night before.",
+    "serves": "2",
+    "prep": "5 min",
+    "cook": "overnight",
+    "tags": ["make-ahead", "no-cook"],
+    "ingredients": [
+      {"items": ["1 cup rolled oats", "1 cup milk", "1/2 cup Greek yogurt", "1 tbsp maple syrup", "1/2 tsp cinnamon", "1 apple, grated", "Pinch of salt"]}
+    ],
+    "steps": [
+      "Stir everything together and split between two jars.",
+      "Refrigerate overnight. Top with nuts or more apple in the morning."
+    ]
+  }
+]
