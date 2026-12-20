@@ -7,7 +7,7 @@
   document.body.prepend(nav);
   {const n=nav.querySelector('nav'),on=n.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>n.clientWidth)n.scrollLeft=on.offsetLeft+on.offsetWidth-n.clientWidth+16}
   const f=document.createElement('footer');
-  f.innerHTML='<div class="wrap"><span>&copy; '+new Date().getFullYear()+' Zach. Built by hand, hosted on Cloudflare Pages.</span><span>last build: <span id="lb"></span></span></div>';
+  f.innerHTML='<div class="wrap"><span>&copy; '+new Date().getFullYear()+' Zach. Built by hand, hosted on Cloudflare.</span><span>last build: <span id="lb"></span></span></div>';
   document.body.append(f);
   const lb=document.getElementById('lb');if(lb)lb.textContent=document.lastModified?new Date(document.lastModified).toISOString().slice(0,10):'';
 
