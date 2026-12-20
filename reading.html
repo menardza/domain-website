@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Natalie's reading | Zach</title>
+<meta name="description" content="What Natalie is reading, what she's read, and what's next, from her Goodreads.">
+</head>
+<body data-page="reading">
+<main class="wrap">
+  <div class="page-title"><div class="eyebrow">Reading</div><h1>Natalie's reading.</h1><p>Her own shelf, outside of book club: what she's reading now, everything she's finished, and the want-to-read pile. Pulled live from <a id="gr-profile" href="https://www.goodreads.com/">Goodreads</a>.</p></div>
+  <div class="notice" id="gr-notice" hidden></div>
+  <div class="stats" id="gr-stats"></div>
+
+  <section class="blk" id="gr-now-blk">
+    <div class="sh"><h2>Reading now</h2></div>
+    <div class="shelf" id="gr-now"></div>
+  </section>
+
+  <section class="blk">
+    <div class="sh"><h2>Finished</h2><span class="mono dim" id="gr-read-count"></span></div>
+    <div class="filters" id="gr-years"></div>
+    <ol class="readlist" id="gr-read"></ol>
+  </section>
+
+  <section class="blk">
+    <div class="sh"><h2>Want to read</h2><span class="mono dim" id="gr-want-count"></span></div>
+    <ol class="readlist" id="gr-want"></ol>
+  </section>
+</main>
+<script src="js/main.js"></script>
+<script src="js/reading.js"></script>
+</body>
+</html>

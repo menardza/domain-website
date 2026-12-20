@@ -52,3 +52,11 @@ code jargon, and tell her what will change on the site, not which files changed.
   - Add or remove books in the pile; suggestions get a `notes` like "Suggested because you liked Z."
 - Covers come from Open Library automatically. If one shows the wrong cover, add `"isbn": "..."` or
   `"cover": "<image url>"` to that book.
+
+## Natalie's reading: `reading.html`
+- Her personal (non book club) reading comes live from her public Goodreads shelves through
+  `worker/goodreads.js` (served at `/api/goodreads`, cached for an hour). Nothing to edit in `data/`.
+- To change whose shelves show, set `GOODREADS_USER_ID` in `wrangler.jsonc` (the number in her
+  Goodreads profile link). Her Goodreads profile must be public.
+- If she says a book is missing or wrong there, it needs fixing on Goodreads itself; the site
+  updates within an hour.
