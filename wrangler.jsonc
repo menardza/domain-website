@@ -1,8 +1,17 @@
-// Cloudflare Workers config: this site is plain static files served from the repo root.
+// Cloudflare Workers config. The site is plain static files served from the repo root.
+// A tiny Worker (worker/index.js) only handles /api/*, e.g. Natalie's Goodreads shelves.
 {
   "name": "domain-website",
   "compatibility_date": "2026-12-16",
+  "main": "worker/index.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Natalie's Goodreads user id: the number in her profile link,
+    // e.g. goodreads.com/user/show/12345678-natalie -> "12345678". Her profile must be public.
+    "GOODREADS_USER_ID": "186405705"
   }
 }

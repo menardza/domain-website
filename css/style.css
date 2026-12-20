@@ -233,3 +233,10 @@ header.nav nav::-webkit-scrollbar{display:none}
 .cover.has{border-color:transparent}
 .cover.has>span{visibility:hidden}
 @media(max-width:480px){.readlist{grid-template-columns:repeat(3,1fr);gap:18px 12px}.readlist .t{font-size:12.5px}.readlist .a{font-size:11.5px}}
+/* reading */
+.tilelink{color:inherit;display:flex;flex-direction:column}
+.tilelink:hover{text-decoration:none}
+.tilelink:hover .cover{border-color:var(--accent);transform:translateY(-2px)}
+.book h3 a{color:inherit}
+#gr-stats{margin:24px 0 0}
+#gr-stats:empty{display:none}
