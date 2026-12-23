@@ -40,6 +40,9 @@ code jargon, and tell her what will change on the site, not which files changed.
 - It's stored in Cloudflare KV through `worker/plan.js` (`/api/plan`), shared by both phones. Saving
   needs the household code (the `KITCHEN_CODE` secret on the Worker), asked once per phone. Without
   the `KITCHEN` KV binding the page falls back to saving on each phone only.
+- The grocery list adds up the same ingredient across recipes ("2 cups sugar" + "¼ cup sugar" ->
+  "2¼ cups sugar", "heavy whipping cream" counts as "heavy cream"), matching on the words before the first
+  comma. To merge more synonyms, add them to `ALIAS` in `js/kitchen.js`.
 - "Send to Reminders" (iPhone/Mac only) passes the unticked grocery items, one per line, to an Apple
   Shortcut named exactly "Add to Groceries" (`shortcuts://run-shortcut`). Each phone sets that shortcut
   up once; the steps are on the Kitchen page under the button.

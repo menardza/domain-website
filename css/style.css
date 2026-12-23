@@ -273,3 +273,4 @@ header.nav nav::-webkit-scrollbar{display:none}
 .remind li{margin-bottom:6px}
 .remind p{margin:0}
 .remind b{color:var(--text);font-weight:600}
+.tick .from{display:block;font-style:normal;font:11px var(--mono);color:var(--dim);margin-top:2px}
