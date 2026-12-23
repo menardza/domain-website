@@ -22,6 +22,21 @@
       <div class="groc">
         <div class="groc-h"><b>Grocery list</b><button class="linkbtn" id="k-clear" type="button">uncheck all</button></div>
         <div id="k-groc"></div>
+        <div class="remind" id="k-remind-box" hidden>
+          <button class="btn" id="k-remind" type="button">Send to Reminders</button>
+          <span class="mono dim" id="k-remind-msg"></span>
+          <details>
+            <summary>Set up on your iPhone (once)</summary>
+            <ol>
+              <li>Open the <b>Shortcuts</b> app and tap <b>+</b> to make a new shortcut. Name it exactly <b>Add to Groceries</b>.</li>
+              <li>Add the action <b>Split Text</b>. Set it to split <b>Shortcut Input</b> by <b>New Lines</b>.</li>
+              <li>Add <b>Repeat with Each</b> (it repeats over Split Text).</li>
+              <li>Inside the repeat, add <b>Add New Reminder</b>. Set the reminder to <b>Repeat Item</b> and the list to your grocery list in Reminders.</li>
+              <li>Tap the <b>(i)</b> at the bottom, turn on <b>Show in Share Sheet</b>, and set it to receive <b>Text</b>. Done.</li>
+            </ol>
+            <p>The button sends everything on this list that isn't ticked yet. Making your Reminders list a <b>Groceries</b> list type sorts items into aisles for you.</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>

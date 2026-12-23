@@ -40,6 +40,9 @@ code jargon, and tell her what will change on the site, not which files changed.
 - It's stored in Cloudflare KV through `worker/plan.js` (`/api/plan`), shared by both phones. Saving
   needs the household code (the `KITCHEN_CODE` secret on the Worker), asked once per phone. Without
   the `KITCHEN` KV binding the page falls back to saving on each phone only.
+- "Send to Reminders" (iPhone/Mac only) passes the unticked grocery items, one per line, to an Apple
+  Shortcut named exactly "Add to Groceries" (`shortcuts://run-shortcut`). Each phone sets that shortcut
+  up once; the steps are on the Kitchen page under the button.
 - `data/mealplan.json` is only a starting point: when Claude is asked for a meal plan, write it there
   for the coming week (`week` = that Monday, `YYYY-MM-DD`). When that week starts with an empty
   menu, the site loads it. Format: `days`: `[{"day": "Mon", "meal": "...", "recipe": "<slug>"}]`

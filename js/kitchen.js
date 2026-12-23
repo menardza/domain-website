@@ -84,6 +84,19 @@
     groc.addEventListener('submit',e=>{e.preventDefault();const t=e.target.t.value.trim();if(t)P.addItem(t)});
     $('k-clear').addEventListener('click',()=>P.uncheckAll());
 
+    // Hand everything still unticked to an Apple Shortcut that adds it to Reminders.
+    if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)){
+      $('k-remind-box').hidden=false;
+      $('k-remind').addEventListener('click',()=>{
+        const lines=[...new Set([...groc.querySelectorAll('.tick input:not(:checked)')].map(c=>c.nextElementSibling.textContent.trim()).filter(Boolean))];
+        const msg=$('k-remind-msg');
+        if(!lines.length){msg.textContent='Nothing left to send.';return}
+        msg.textContent=`Sending ${lines.length} item${lines.length===1?'':'s'}…`;
+        location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Add to Groceries')+'&input=text&text='+encodeURIComponent(lines.join('\n'));
+        setTimeout(()=>{msg.textContent=''},4000);
+      });
+    }
+
     P.on(s=>{drawMenu(s);drawGroc(s)});
     P.load();
   }
