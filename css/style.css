@@ -264,3 +264,12 @@ header.nav nav::-webkit-scrollbar{display:none}
 .planbox .sync{margin:0}
 .btn[hidden]{display:none}
 #pl-note{font-size:12px}
+.remind{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.remind .btn{padding:8px 14px}
+.remind #k-remind-msg{font-size:12px;margin-left:8px}
+.remind details{margin-top:10px;font-size:13.5px;color:var(--dim)}
+.remind summary{cursor:pointer;font:12px var(--mono);color:var(--accent)}
+.remind ol{padding-left:20px;margin:10px 0}
+.remind li{margin-bottom:6px}
+.remind p{margin:0}
+.remind b{color:var(--text);font-weight:600}
