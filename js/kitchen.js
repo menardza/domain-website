@@ -91,6 +91,8 @@
       if(st.needCode){el.innerHTML=`<form class="codeform"><label>Household code to save changes <input name="c" autocomplete="off" autocapitalize="off" required></label><button class="btn" type="submit">Save</button></form>`;
         el.querySelector('form').onsubmit=e=>{e.preventDefault();P.setCode(e.target.c.value)};return}
       el.textContent=st.error||(st.mode==='shared'?(st.saving?'saving…':'shared with both phones'):'saved on this phone only');
+      if(st.mode==='shared'&&!st.hasCode&&!st.error){el.insertAdjacentHTML('beforeend',' · <button class="linkbtn" type="button">enter household code</button>');
+        el.querySelector('button').onclick=()=>P.askCode()}
       el.classList.toggle('warn',!!st.error)};
     P.on(()=>{if(!el.querySelector('form')||!P.status().needCode)draw()});draw();
   }

@@ -68,7 +68,11 @@ window.KitchenPlan = (function(){
       try {
         const r = await fetch('/api/plan', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-kitchen-code': read(CODE) || '' }, body });
         needCode = r.status === 401;
-        lastError = r.ok || needCode ? '' : 'Couldn\'t save just now.';
+        let why = '';
+        if (r.status === 501) { try { why = (await r.json()).error; } catch {} }
+        lastError = r.ok || needCode ? ''
+          : why === 'no-code-set' ? 'Not saved: the household code isn\'t set up in Cloudflare yet (KITCHEN_CODE).'
+          : 'Couldn\'t save just now.';
       } catch { lastError = 'Couldn\'t save just now.'; }
       saving = null;
       emit();
@@ -84,7 +88,8 @@ window.KitchenPlan = (function(){
   const change = fn => { if (!state) return; fn(state); return save(); };
   return {
     DAYS, load, on: f => listeners.push(f), get: () => state,
-    status: () => ({ mode, needCode, error: lastError, saving: !!saving }),
+    status: () => ({ mode, needCode, error: lastError, saving: !!saving, hasCode: !!read(CODE) }),
+    askCode: () => { needCode = true; emit(); },
     setCode: c => { write(CODE, String(c).trim().toLowerCase()); needCode = false; return save(); },
     planned: slug => DAYS.filter(d => state.days[d].some(e => e.r === slug)),
     toggleDay: (slug, day) => change(s => {
