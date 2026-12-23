@@ -69,9 +69,11 @@ window.KitchenPlan = (function(){
         const r = await fetch('/api/plan', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-kitchen-code': read(CODE) || '' }, body });
         needCode = r.status === 401;
         let why = '';
-        if (r.status === 501) { try { why = (await r.json()).error; } catch {} }
+        let info = {};
+        if (r.status === 501) { try { info = await r.json(); why = info.error; } catch {} }
         lastError = r.ok || needCode ? ''
-          : why === 'no-code-set' ? 'Not saved: the household code isn\'t set up in Cloudflare yet (KITCHEN_CODE).'
+          : why === 'no-code-set' ? (info.empty ? 'Not saved: KITCHEN_CODE is in Cloudflare but its value is empty.'
+            : 'Not saved: the site can\'t see KITCHEN_CODE in Cloudflare. It sees: ' + (info.sees || 'nothing') + '.')
           : 'Couldn\'t save just now.';
       } catch { lastError = 'Couldn\'t save just now.'; }
       saving = null;

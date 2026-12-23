@@ -25,9 +25,13 @@ export async function plan(request, env) {
   }
 
   if (request.method === 'PUT') {
-    if (!env.KITCHEN_CODE) return json({ error: 'no-code-set' }, 501);
+    // Find the secret even if its name was typed with stray spaces or in lower case.
+    const name = Object.keys(env).find(k => k.trim().toUpperCase() === 'KITCHEN_CODE');
+    const secret = name == null ? '' : String(env[name]).trim().toLowerCase();
+    // Names only (never values), so a setup problem can be read off the page.
+    if (!secret) return json({ error: 'no-code-set', empty: name != null, sees: Object.keys(env).map(k => JSON.stringify(k)).join(', ') }, 501);
     const code = (request.headers.get('x-kitchen-code') || '').trim().toLowerCase();
-    if (!sameCode(code, String(env.KITCHEN_CODE).trim().toLowerCase())) return json({ error: 'wrong-code' }, 401);
+    if (!sameCode(code, secret)) return json({ error: 'wrong-code' }, 401);
     const text = await request.text();
     if (text.length > MAX) return json({ error: 'too-big' }, 413);
     let body;
