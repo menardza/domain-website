@@ -4,7 +4,6 @@
   const j=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
   const link=r=>'recipe.html?r='+encodeURIComponent(r.slug);
   const times=r=>[r.prep&&'prep '+r.prep,r.cook&&'cook '+r.cook,r.serves&&'serves '+r.serves].filter(Boolean);
-  const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
   // ---- kitchen.html ----
   const grid=$('k-recipes');
@@ -28,28 +27,86 @@
         fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw()});
       q.addEventListener('input',draw);
       draw();
-      return j('data/mealplan.json').then(P=>week(P,bySlug));
+      week(R,bySlug);
     }).catch(()=>{const n=$('k-notice');n.hidden=false;n.textContent='Could not load the kitchen data.'});
   }
 
-  function week(P,bySlug){
-    if(!P||!P.days||!P.days.length){$('k-week').hidden=true;return}
-    if(P.week){const [y,m,d]=P.week.split('-').map(Number);
-      $('k-weekof').textContent='week of '+new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
-    $('k-menu').innerHTML=(P.note?`<p class="dim mono wnote">${esc(P.note)}</p>`:'')+P.days.map(d=>{
-      const r=d.recipe&&bySlug[d.recipe];
-      return `<div class="day"><b>${esc(d.day)}</b><span>${r?`<a href="${link(r)}">${esc(d.meal||r.title)}</a>`:esc(d.meal)}${d.note?`<small>${esc(d.note)}</small>`:''}</span></div>`;
-    }).join('');
-    // Checked items are remembered on this device, per week.
-    const key='groc:'+(P.week||'');let got=new Set(store.get(key)||[]);
-    const g=$('k-groc');
-    g.innerHTML=(P.groceries||[]).map((a,ai)=>`<div class="aisle"><small>${esc(a.aisle)}</small>${a.items.map((it,ii)=>{
-      const id=ai+'.'+ii;return `<label class="tick"><input type="checkbox" data-id="${id}"${got.has(id)?' checked':''}><span>${esc(it)}</span></label>`}).join('')}</div>`).join('');
-    g.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;c.checked?got.add(c.dataset.id):got.delete(c.dataset.id);store.set(key,[...got])});
-    $('k-clear').addEventListener('click',()=>{got=new Set();store.set(key,[]);g.querySelectorAll('input').forEach(c=>c.checked=false)});
+  // Status line + household-code prompt, shared by both pages.
+  function syncBar(el){
+    const P=KitchenPlan;
+    const draw=()=>{const st=P.status();
+      if(st.needCode){el.innerHTML=`<form class="codeform"><label>Household code to save changes <input name="c" autocomplete="off" autocapitalize="off" required></label><button class="btn" type="submit">Save</button></form>`;
+        el.querySelector('form').onsubmit=e=>{e.preventDefault();P.setCode(e.target.c.value)};return}
+      el.textContent=st.error||(st.mode==='shared'?(st.saving?'saving…':'shared with both phones'):'saved on this phone only');
+      el.classList.toggle('warn',!!st.error)};
+    P.on(()=>{if(!el.querySelector('form')||!P.status().needCode)draw()});draw();
+  }
+
+  function week(R,bySlug){
+    const P=KitchenPlan,menu=$('k-menu'),groc=$('k-groc');
+    syncBar($('k-sync'));
+    const opts=R.map(r=>`<option value="${esc(r.slug)}">${esc(r.title)}</option>`).join('');
+    let open=null;
+    const drawMenu=s=>{
+      const [y,m,d]=s.week.split('-').map(Number);
+      $('k-weekof').textContent='week of '+new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+      menu.innerHTML=P.DAYS.map(day=>`<div class="day"><b>${day}</b><div class="meals">${s.days[day].map((e,i)=>{
+          const r=e.r&&bySlug[e.r];
+          return `<span class="meal">${r?`<a href="${link(r)}">${esc(r.title)}</a>`:esc(e.t||e.r)}<button class="x" type="button" data-day="${day}" data-i="${i}" aria-label="Remove">&times;</button></span>`}).join('')}
+        ${open===day?`<form class="addmeal" data-day="${day}"><select name="r"><option value="">pick a recipe…</option>${opts}</select><input name="t" placeholder="or type a meal" maxlength="80"><button class="btn" type="submit">Add</button></form>`
+          :`<button class="linkbtn add" type="button" data-day="${day}">+ add</button>`}</div></div>`).join('');
+      const f=menu.querySelector('.addmeal');if(f)(f.r.focus());
+    };
+    menu.addEventListener('click',e=>{
+      const x=e.target.closest('.x');if(x){P.removeMeal(x.dataset.day,+x.dataset.i);return}
+      const a=e.target.closest('.add');if(a){open=a.dataset.day;drawMenu(P.get())}
+    });
+    menu.addEventListener('submit',e=>{e.preventDefault();const f=e.target,r=f.r.value,t=f.t.value.trim();
+      open=null;if(r)P.addMeal(f.dataset.day,{r});else if(t)P.addMeal(f.dataset.day,{t});else drawMenu(P.get())});
+
+    // Grocery list: every recipe on the menu or added by hand, then other items by aisle.
+    const drawGroc=s=>{
+      const tick=(key,text,extra)=>`<label class="tick"><input type="checkbox" data-k="${esc(key)}"${s.checked.includes(key)?' checked':''}><span>${esc(text)}</span>${extra||''}</label>`;
+      const slugs=[...new Set([...P.DAYS.flatMap(d=>s.days[d].filter(e=>e.r).map(e=>e.r)),...s.extra])].filter(x=>bySlug[x]);
+      const recipeBlocks=slugs.map(slug=>{const r=bySlug[slug],days=P.planned(slug);
+        const why=days.length?days.join(', '):'added';
+        return `<div class="aisle"><small>${esc(r.title)} · ${esc(why)}${!days.length?` <button class="linkbtn rm" type="button" data-slug="${esc(slug)}">remove</button>`:''}</small>${
+          (r.ingredients||[]).flatMap((g,gi)=>(typeof g==='string'?{items:[g]}:g).items.map((it,ii)=>tick(`${slug}:${gi}.${ii}`,it))).join('')}</div>`}).join('');
+      const byAisle={};s.items.forEach((it,i)=>{(byAisle[it.a||'Other']=byAisle[it.a||'Other']||[]).push([it,i])});
+      const itemBlocks=Object.entries(byAisle).map(([a,list])=>`<div class="aisle"><small>${esc(a)}</small>${list.map(([it,i])=>tick('item:'+it.t,it.t,`<button class="x" type="button" data-item="${i}" aria-label="Remove">&times;</button>`)).join('')}</div>`).join('');
+      groc.innerHTML=(recipeBlocks+itemBlocks||'<p class="dim mono empty-groc">Add recipes to the week or tap “add ingredients” on a recipe.</p>')+
+        `<form class="additem"><input name="t" placeholder="add an item" maxlength="80" aria-label="Add a grocery item"><button class="btn" type="submit">Add</button></form>`;
+    };
+    groc.addEventListener('change',e=>{const k=e.target.dataset.k;if(k)P.toggleCheck(k)});
+    groc.addEventListener('click',e=>{
+      const x=e.target.closest('.x[data-item]');if(x){e.preventDefault();P.removeItem(+x.dataset.item);return}
+      const rm=e.target.closest('.rm');if(rm)P.toggleExtra(rm.dataset.slug)});
+    groc.addEventListener('submit',e=>{e.preventDefault();const t=e.target.t.value.trim();if(t)P.addItem(t)});
+    $('k-clear').addEventListener('click',()=>P.uncheckAll());
+
+    P.on(s=>{drawMenu(s);drawGroc(s)});
+    P.load();
   }
 
   // ---- recipe.html ----
+  function plannerFor(r){
+    const P=KitchenPlan,box=$('planbox');
+    box.innerHTML=`<div class="planrow"><span class="pl">Add to this week</span><div class="days">${P.DAYS.map(d=>`<button class="chip" type="button" data-day="${d}" aria-pressed="false">${d}</button>`).join('')}</div></div>
+      <div class="planrow"><button class="btn" type="button" id="pl-groc"></button><span class="mono dim" id="pl-note"></span></div><div class="mono dim sync" id="pl-sync"></div>`;
+    syncBar($('pl-sync'));
+    box.addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d)P.toggleDay(r.slug,d.dataset.day);
+      if(e.target.closest('#pl-groc'))P.toggleExtra(r.slug)});
+    P.on(s=>{
+      const days=P.planned(r.slug),extra=s.extra.includes(r.slug);
+      box.querySelectorAll('[data-day]').forEach(b=>{const on=days.includes(b.dataset.day);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+      const g=$('pl-groc');
+      g.textContent=extra?'✓ on the grocery list (remove)':'Add ingredients to grocery list';
+      g.classList.toggle('pri',!extra&&!days.length);g.hidden=!!days.length&&!extra;
+      $('pl-note').innerHTML=days.length?`On ${esc(days.join(', '))}'s menu, so the ingredients are on the <a href="kitchen.html#k-week">grocery list</a>.`:extra?'<a href="kitchen.html#k-week">see the list</a>':'';
+    });
+    P.load();
+  }
+
   const el=$('r');
   if(el){
     const slug=new URLSearchParams(location.search).get('r');
@@ -61,12 +118,14 @@
       el.innerHTML=`<div class="eyebrow">${esc(r.category)}</div><h1>${esc(r.title)}</h1>
         ${r.blurb?`<p class="lede">${esc(r.blurb)}</p>`:''}
         <div class="rmeta">${times(r).map(t=>`<span>${esc(t)}</span>`).join('')}${'wakeLock' in navigator?'<button class="chip" id="wake" type="button" aria-pressed="false">keep screen on</button>':''}</div>
+        <div class="planbox" id="planbox"></div>
         <div class="rbody">
           <section><h2 class="rh">Ingredients</h2>${groups.map(g=>`${g.section?`<h3 class="rsub">${esc(g.section)}</h3>`:''}${g.items.map(i=>`<label class="tick"><input type="checkbox"><span>${esc(i)}</span></label>`).join('')}`).join('')}</section>
           <section><h2 class="rh">Method</h2><ol class="steps">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
           ${r.notes?`<div class="detail"><p>${esc(r.notes)}</p></div>`:''}
           ${r.source&&r.source.url?`<p class="rsource">Recipe from <a href="${esc(r.source.url)}" rel="noopener">${esc(r.source.label||r.source.url)} &#8599;</a></p>`:''}</section>
         </div>`;
+      plannerFor(r);
       // Tap a step to mark where you are.
       el.querySelector('.steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li)li.classList.toggle('done')});
       const w=$('wake');let lock=null;

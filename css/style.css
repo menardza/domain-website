@@ -241,3 +241,26 @@ header.nav nav::-webkit-scrollbar{display:none}
 #gr-stats{margin:24px 0 0}
 #gr-stats:empty{display:none}
 .rsource{margin:16px 0 0;font:12px var(--mono);color:var(--faint)}
+/* weekly planner */
+.sync{font-size:11px;margin:-12px 0 14px;min-height:16px}
+.sync.warn{color:var(--warn)}
+.codeform{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.codeform input,.addmeal input,.addmeal select,.additem input{font:13px var(--mono);background:var(--bg2);border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:6px 9px;min-width:0}
+.codeform input{margin-left:8px;width:140px}
+.codeform .btn,.addmeal .btn,.additem .btn{padding:6px 12px}
+.day .meals{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.meal{display:inline-flex;align-items:center;gap:4px}
+.x{background:none;border:0;color:var(--faint);font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+.x:hover{color:var(--warn)}
+.tick .x{margin-left:auto}
+.addmeal,.additem{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.addmeal select,.addmeal input{flex:1 1 140px}
+.additem{margin-top:14px}.additem input{flex:1}
+.empty-groc{font-size:12px;margin:10px 0 0}
+.planbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:-12px 0 28px}
+.planrow{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.planrow .pl{font:12px var(--mono);color:var(--dim)}
+.planrow .days{display:flex;gap:6px;flex-wrap:wrap}
+.planbox .sync{margin:0}
+.btn[hidden]{display:none}
+#pl-note{font-size:12px}
