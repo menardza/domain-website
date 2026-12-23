@@ -64,7 +64,8 @@
         <div class="rbody">
           <section><h2 class="rh">Ingredients</h2>${groups.map(g=>`${g.section?`<h3 class="rsub">${esc(g.section)}</h3>`:''}${g.items.map(i=>`<label class="tick"><input type="checkbox"><span>${esc(i)}</span></label>`).join('')}`).join('')}</section>
           <section><h2 class="rh">Method</h2><ol class="steps">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-          ${r.notes?`<div class="detail"><p>${esc(r.notes)}</p></div>`:''}</section>
+          ${r.notes?`<div class="detail"><p>${esc(r.notes)}</p></div>`:''}
+          ${r.source&&r.source.url?`<p class="rsource">Recipe from <a href="${esc(r.source.url)}" rel="noopener">${esc(r.source.label||r.source.url)} &#8599;</a></p>`:''}</section>
         </div>`;
       // Tap a step to mark where you are.
       el.querySelector('.steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li)li.classList.toggle('done')});

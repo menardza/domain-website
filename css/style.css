@@ -240,3 +240,4 @@ header.nav nav::-webkit-scrollbar{display:none}
 .book h3 a{color:inherit}
 #gr-stats{margin:24px 0 0}
 #gr-stats:empty{display:none}
+.rsource{margin:16px 0 0;font:12px var(--mono);color:var(--faint)}
