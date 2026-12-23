@@ -5,6 +5,59 @@
   const link=r=>'recipe.html?r='+encodeURIComponent(r.slug);
   const times=r=>[r.prep&&'prep '+r.prep,r.cook&&'cook '+r.cook,r.serves&&'serves '+r.serves].filter(Boolean);
 
+  // ---- adding up ingredients ----
+  // "2 cups sugar" + "¼ cup sugar" -> "2¼ cups sugar". Lines it can't read are only merged when they match.
+  const FR={'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875};
+  const UNITS={cup:['v',48],cups:['v',48],c:['v',48],tbsp:['v',3],tablespoon:['v',3],tablespoons:['v',3],tsp:['v',1],teaspoon:['v',1],teaspoons:['v',1],
+    oz:['w',1],ounce:['w',1],ounces:['w',1],lb:['w',16],lbs:['w',16],pound:['w',16],pounds:['w',16],
+    g:['g',1],gram:['g',1],grams:['g',1],kg:['g',1000],ml:['m',1],l:['m',1000],liter:['m',1000],liters:['m',1000]};
+  const COUNT=/^(cloves?|stalks?|cans?|packages?|sprigs?|bunch(?:es)?|heads?|sticks?|pinch(?:es)?|slices?|jars?|bags?|boxes|box)$/i;
+  const ALIAS={'heavy whipping cream':'heavy cream','whipping cream':'heavy cream','egg':'large egg'};
+  function num(t){t=t.trim();let m;
+    if((m=t.match(/^(\d+)\s+(\d+)\/(\d+)$/)))return +m[1]+m[2]/m[3];
+    if((m=t.match(/^(\d+)\/(\d+)$/)))return m[1]/m[2];
+    if((m=t.match(/^(\d*)\s*([¼½¾⅓⅔⅛⅜⅝⅞])$/)))return (+m[1]||0)+FR[m[2]];
+    return parseFloat(t)}
+  const one=w=>w.replace(/ies$/,'y').replace(/(oes|ches|shes)$/,m=>m.slice(0,-2)).replace(/([^s])s$/,'$1');
+  function parse(line){
+    const m=line.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\s*[¼½¾⅓⅔⅛⅜⅝⅞]|\d+(?:\.\d+)?)(?![\d\/.-])\s*(.*)$/);
+    let q=null,fam=null,mul=1,unit='',rest=line;
+    if(m){q=num(m[1]);rest=m[2];
+      const u=rest.match(/^([a-zA-Z]+)\.?\s+(.*)$/);
+      if(u&&UNITS[u[1].toLowerCase()]){[fam,mul]=UNITS[u[1].toLowerCase()];unit=u[1];rest=u[2]}
+      else if(u&&COUNT.test(u[1])){unit=one(u[1].toLowerCase());fam='n:'+unit;rest=u[2]}
+      else fam='n:';
+      rest=rest.replace(/^\([^)]*\)\s*/,'')}
+    const name=rest.split(',')[0].replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+    let key=name.toLowerCase().replace(/\b(large|medium|small|fresh)\b/g,'').trim().split(' ').map(one).join(' ');
+    key=ALIAS[key]||key;
+    return {q:q==null?null:q*mul,fam,unit,name,key:(q==null?'?':'')+key};
+  }
+  function frac(x){const w=Math.floor(x+1e-9),f=x-w;
+    const k=Object.entries(FR).find(([,v])=>Math.abs(v-f)<.02);
+    if(f<.02)return String(w);if(f>.98)return String(w+1);
+    return k?(w||'')+k[0]:String(Math.round(x*100)/100)}
+  function amount(fam,q,unit){
+    if(fam==='v'){const c=q/48,tb=q/3;
+      const nice=v=>Math.abs(v*24-Math.round(v*24))<.05;
+      if(c>=.25&&(nice(c)||c>=1))return frac(c)+(c>1.02?' cups':' cup');
+      if(tb>=1&&Math.abs(tb*2-Math.round(tb*2))<.05)return frac(tb)+' tbsp';
+      if(tb>=1)return Math.floor(tb+1e-9)+' tbsp + '+frac(q-3*Math.floor(tb+1e-9))+' tsp';
+      return frac(q)+' tsp'}
+    if(fam==='w')return q>=16?frac(q/16)+' lb':frac(q)+' oz';
+    if(fam==='g')return q>=1000?frac(q/1000)+' kg':Math.round(q)+' g';
+    if(fam==='m')return q>=1000?frac(q/1000)+' l':Math.round(q)+' ml';
+    const u=fam.slice(2);return frac(q)+(u?' '+(q>1.02?u.replace(/(ch|sh|x)$/,'$1e')+'s':u):'')}
+  function combine(recipes){
+    const map=new Map();
+    recipes.forEach(r=>r.items.forEach(text=>{const p=parse(text);
+      const e=map.get(p.key)||(map.set(p.key,{key:p.key,texts:[],name:p.name,sums:{},from:[]}),map.get(p.key));
+      e.texts.push(text);if(!e.from.includes(r.title))e.from.push(r.title);
+      if(p.q!=null)e.sums[p.fam]=(e.sums[p.fam]||0)+p.q}));
+    return [...map.values()].map(e=>({key:e.key,from:e.from,
+      text:e.texts.length===1?e.texts[0]:Object.keys(e.sums).length?Object.entries(e.sums).map(([f,q])=>amount(f,q)).join(' + ')+' '+e.name:e.texts[0]}));
+  }
+
   // ---- kitchen.html ----
   const grid=$('k-recipes');
   if(grid){
@@ -68,10 +121,11 @@
     const drawGroc=s=>{
       const tick=(key,text,extra)=>`<label class="tick"><input type="checkbox" data-k="${esc(key)}"${s.checked.includes(key)?' checked':''}><span>${esc(text)}</span>${extra||''}</label>`;
       const slugs=[...new Set([...P.DAYS.flatMap(d=>s.days[d].filter(e=>e.r).map(e=>e.r)),...s.extra])].filter(x=>bySlug[x]);
-      const recipeBlocks=slugs.map(slug=>{const r=bySlug[slug],days=P.planned(slug);
-        const why=days.length?days.join(', '):'added';
-        return `<div class="aisle"><small>${esc(r.title)} · ${esc(why)}${!days.length?` <button class="linkbtn rm" type="button" data-slug="${esc(slug)}">remove</button>`:''}</small>${
-          (r.ingredients||[]).flatMap((g,gi)=>(typeof g==='string'?{items:[g]}:g).items.map((it,ii)=>tick(`${slug}:${gi}.${ii}`,it))).join('')}</div>`}).join('');
+      // One line per ingredient: the same thing from two recipes is added together.
+      const lines=combine(slugs.map(slug=>({title:bySlug[slug].title,items:(bySlug[slug].ingredients||[]).flatMap(g=>typeof g==='string'?[g]:g.items)})));
+      const head=slugs.map(slug=>{const days=P.planned(slug);
+        return `${esc(bySlug[slug].title)} · ${days.length?esc(days.join(', ')):`added <button class="linkbtn rm" type="button" data-slug="${esc(slug)}">remove</button>`}`}).join('<br>');
+      const recipeBlocks=slugs.length?`<div class="aisle"><small>${head}</small>${lines.map(l=>tick('g:'+l.key,l.text,l.from.length>1?`<em class="from">${esc(l.from.join(' + '))}</em>`:'')).join('')}</div>`:'';
       const byAisle={};s.items.forEach((it,i)=>{(byAisle[it.a||'Other']=byAisle[it.a||'Other']||[]).push([it,i])});
       const itemBlocks=Object.entries(byAisle).map(([a,list])=>`<div class="aisle"><small>${esc(a)}</small>${list.map(([it,i])=>tick('item:'+it.t,it.t,`<button class="x" type="button" data-item="${i}" aria-label="Remove">&times;</button>`)).join('')}</div>`).join('');
       groc.innerHTML=(recipeBlocks+itemBlocks||'<p class="dim mono empty-groc">Add recipes to the week or tap “add ingredients” on a recipe.</p>')+
@@ -81,7 +135,8 @@
     groc.addEventListener('click',e=>{
       const x=e.target.closest('.x[data-item]');if(x){e.preventDefault();P.removeItem(+x.dataset.item);return}
       const rm=e.target.closest('.rm');if(rm)P.toggleExtra(rm.dataset.slug)});
-    groc.addEventListener('submit',e=>{e.preventDefault();const t=e.target.t.value.trim();if(t)P.addItem(t)});
+    groc.addEventListener('submit',e=>{e.preventDefault();const t=e.target.t.value.trim();
+      if(t&&!P.get().items.some(it=>it.t.toLowerCase()===t.toLowerCase()))P.addItem(t);else e.target.t.value=''});
     $('k-clear').addEventListener('click',()=>P.uncheckAll());
 
     // Hand everything still unticked to an Apple Shortcut that adds it to Reminders.
