@@ -20,11 +20,14 @@ code jargon, and tell her what will change on the site, not which files changed.
 ## Kitchen: `data/recipes.json`
 - One object per recipe: `slug` (unique, lowercase-with-dashes, from the title), `title`, `category`,
   `blurb` (one sentence), `serves`, `prep`, `cook`, `tags` (a few short words), `ingredients`, `steps`,
-  optional `notes`. `ingredients` is a list of groups: `{"section": "Frosting", "items": [...]}`;
+  optional `notes`, optional `source` (`{"label": "NYT Cooking", "url": "..."}`, shown as a link on the
+  recipe page). `ingredients` is a list of groups: `{"section": "Frosting", "items": [...]}`;
   `section` is optional and only needed when a recipe has parts.
 - Use an existing `category` when one fits (Baking, Dinner, Breakfast, ...); a new one becomes a new
   filter chip automatically.
-- From a photo or pasted text: keep her quantities, wording and tips. Fix obvious typos only. If
+- From a photo or pasted text: keep her quantities, wording and tips. For a recipe copied from a
+  website or cookbook, keep the ingredient list, write the steps briefly in your own words, and set
+  `source` to the original. Fix obvious typos only. If
   something is unreadable or missing (oven temp, a quantity), ask instead of guessing.
 - The three recipes whose titles start with "Sample:" are placeholders. Remove them when adding
   her first real recipes, and remove any `mealplan.json` links to them.
