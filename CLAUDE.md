@@ -33,16 +33,22 @@ code jargon, and tell her what will change on the site, not which files changed.
   her first real recipes, and remove any `mealplan.json` links to them.
 - The recipe page is `recipe.html?r=<slug>`.
 
-## Kitchen: `data/mealplan.json` (this week's menu + grocery list)
-- `week`: the Monday the plan starts, `YYYY-MM-DD`. Changing it resets the grocery ticks on her phone.
-- `days`: `{"day": "Mon", "meal": "...", "recipe": "<slug>", "note": "..."}`; `recipe` and `note` are
-  optional. Link a recipe whenever the meal is one of hers.
-- `groceries`: list of `{"aisle": "Produce", "items": [...]}`. Combine quantities across meals
-  ("3 lemons", not "1 lemon" twice). Order aisles like a store walk: Produce, Meat & Seafood, Dairy &
-  Eggs, Bakery, Pantry, Frozen, Other.
+## Kitchen: weekly menu and grocery list
+- The "This week" menu and grocery list are edited on the site itself: each recipe page has day
+  buttons and "Add ingredients to grocery list"; the Kitchen page lets you add/remove meals and items
+  and tick things off. Recipes on the menu put their ingredients on the list automatically.
+- It's stored in Cloudflare KV through `worker/plan.js` (`/api/plan`), shared by both phones. Saving
+  needs the household code (the `KITCHEN_CODE` secret on the Worker), asked once per phone. Without
+  the `KITCHEN` KV binding the page falls back to saving on each phone only.
+- `data/mealplan.json` is only a starting point: when Claude is asked for a meal plan, write it there
+  for the coming week (`week` = that Monday, `YYYY-MM-DD`). When that week starts with an empty
+  menu, the site loads it. Format: `days`: `[{"day": "Mon", "meal": "...", "recipe": "<slug>"}]`
+  (`recipe` optional, link one whenever the meal is one of hers), `groceries`:
+  `[{"aisle": "Produce", "items": [...]}]` for extras not covered by linked recipes (their
+  ingredients are added automatically). If the family already planned that week on the site, tell
+  them the plan won't replace theirs.
 - When asked for a plan: favour her recipes, match what she asks for (busy nights, leftovers, a baking
-  day), and briefly say in your reply why you picked what you did. Replace the whole file; there is
-  only ever one week.
+  day), and briefly say in your reply why you picked what you did.
 
 ## Book club: `data/books.json`
 - `current`: what the club is reading now, `{"title", "author", "meeting": "YYYY-MM-DD", "month": "December 2026"}`.
