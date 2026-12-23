@@ -53,5 +53,84 @@
       "Toss the pasta into the ragù for a minute or two over medium heat. Loosen with pasta water or thicken with more parmesan as needed. Serve with extra parmesan and herbs."
     ],
     "notes": "The braised ragù keeps well, so it's a good one to make a day ahead."
+  },
+  {
+    "slug": "chantilly-cake-with-berries",
+    "title": "Chantilly Cake With Berries",
+    "category": "Baking",
+    "blurb": "Three almond-scented layers with a mascarpone and cream cheese Chantilly frosting, packed with fresh berries.",
+    "serves": "12 (one 8-inch layer cake)",
+    "prep": "30 min",
+    "cook": "3½ hrs, plus 2 hrs chilling",
+    "tags": [
+      "layer cake",
+      "berries",
+      "celebration",
+      "make-ahead"
+    ],
+    "ingredients": [
+      {
+        "section": "Cake",
+        "items": [
+          "Nonstick spray",
+          "3¼ cups (390 g) cake flour",
+          "2½ tsp baking powder",
+          "½ tsp baking soda",
+          "½ tsp salt",
+          "1 cup (246 ml) half-and-half",
+          "2 tbsp canola or vegetable oil",
+          "2½ tsp (10 g) almond extract",
+          "2 cups (400 g) granulated sugar",
+          "1 cup (227 g) unsalted butter, at room temperature",
+          "6 large egg whites (180 g)"
+        ]
+      },
+      {
+        "section": "Chantilly frosting",
+        "items": [
+          "12 oz cream cheese, chilled",
+          "3⅓ cups (340 g) powdered sugar",
+          "12 oz mascarpone, chilled",
+          "3 cups (720 ml) heavy whipping cream, chilled"
+        ]
+      },
+      {
+        "section": "Simple syrup",
+        "items": [
+          "¼ cup (50 g) granulated sugar",
+          "¼ cup water"
+        ]
+      },
+      {
+        "section": "Fruit",
+        "items": [
+          "12 oz strawberries",
+          "6 oz blackberries",
+          "6 oz raspberries",
+          "6 oz blueberries",
+          "(all rinsed and dried)"
+        ]
+      }
+    ],
+    "steps": [
+      "Heat the oven to 350°F. Spray three 8-inch cake pans, line the bottoms with parchment and spray the parchment too.",
+      "Whisk the cake flour, baking powder, baking soda and salt in one bowl. In another, whisk the half-and-half, oil and almond extract.",
+      "In a stand mixer with the paddle, cream the sugar and butter on medium until lighter in color and the sugar has mostly dissolved, about 5 minutes. Beat in the egg whites in two additions, scraping the bowl in between.",
+      "On low, add half the flour mixture, then half the half-and-half mixture, then the rest of each, mixing until smooth and scraping as needed.",
+      "Divide the batter among the pans (about 2 heaping cups each) and smooth the tops. Bake 25 to 30 minutes, until golden and a toothpick comes out clean. Cool completely in the pans.",
+      "While the cakes bake, make the frosting: with the paddle, beat the cream cheese and powdered sugar until smooth, 1 to 2 minutes. Mix in the mascarpone just until combined, then the heavy cream on low.",
+      "Chill the frosting for 1 hour. It has to be cold when you whip it or it will break.",
+      "Meanwhile, boil the sugar and ¼ cup water for 2 to 3 minutes until dissolved, then let the syrup cool.",
+      "Whip the cold frosting with the whisk on high until stiff peaks form and it turns less glossy, 1 to 2 minutes, scraping once. Watch closely, because it goes grainy if overmixed. Keep it in the fridge until you assemble.",
+      "Set aside about a third of all the berries for the top. Halve, third or quarter the remaining strawberries depending on size, halve the remaining blackberries, and toss them with the remaining raspberries and blueberries.",
+      "Assemble: set the first layer rounded side down on a plate, brush with a third of the syrup, spread with 1½ cups frosting and cover with half the sliced berries. Repeat with the second layer and the rest of the sliced berries. Add the third layer, rounded side down, and brush with the last of the syrup.",
+      "Crumb coat the top and sides with half the remaining frosting, then chill the cake (and the leftover frosting) for 1 hour to firm up.",
+      "Frost the outside with the rest however you like and top with the reserved berries. Chill at least 2 hours before serving."
+    ],
+    "notes": "Best made the day before: if it doesn't set up long enough, the slices fall apart. The whipped frosting keeps up to 3 days in the fridge but needs re-whipping if chilled more than a few hours.",
+    "source": {
+      "label": "NYT Cooking (Chaya Conrad, adapted by Alexa Weibel)",
+      "url": "https://cooking.nytimes.com/recipes/1026111-chantilly-cake-with-berries"
+    }
   }
 ]
